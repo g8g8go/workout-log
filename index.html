@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Workout Log</title>
+  <meta name="description" content="Speak your sets. Offline workout log with drop sets, supersets, timers and progress charts.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Workout Log">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="#/log" aria-label="Workout Log home"><span class="plate" aria-hidden="true"></span><span>WORKOUT<b>LOG</b></span></a>
+      <button class="clock-btn" id="clock-btn" data-act="clock"><span class="clock idle" id="clock">0:00</span></button>
+      <button class="btn sm" id="startstop" data-act="start">Start</button>
+      <button class="chip-btn" id="unit" data-act="unit" title="Switch lb / kg">LB</button>
+      <button class="icon-btn" data-act="settings" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#/log" data-tab="log">Log</a>
+      <a href="#/history" data-tab="history">History</a>
+      <a href="#/progress" data-tab="progress">Progress</a>
+      <a href="#/table" data-tab="table">Table</a>
+    </nav>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <div id="dock" class="dock">
+    <div id="dock-preview" hidden></div>
+    <div id="dock-timers"></div>
+    <div id="dock-rest" class="restbar" hidden></div>
+    <form id="bar" class="bar" autocomplete="off">
+      <button type="button" id="mic" class="mic" data-act="mic" aria-label="Speak" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+      </button>
+      <input id="say" name="say" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Say or type a set">
+      <button type="submit" class="send" aria-label="Log">⏎</button>
+      <button type="button" class="plus" data-act="quick-set" title="Repeat the last set">+ Set</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="sheet" class="sheet"></dialog>
+  <noscript><p style="padding:1rem">Workout Log needs JavaScript.</p></noscript>
+</body>
+</html>
